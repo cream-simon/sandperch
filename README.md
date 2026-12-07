@@ -2,6 +2,8 @@
 
 금지어 사전이 놓치는 악성 댓글을 모델로 판정해, 채널 주인이 단계별(표시 / 검토 보류 / 자동 숨김)로 걸러내게 하려는 프로젝트. **연구·실험 단계이며 아직 실서비스용이 아니다.**
 
+**모델:** `sandperch-kc-v1` — [모델 카드](MODEL_CARD.md), 가중치는 [Releases](https://github.com/cream-simon/sandperch/releases) (비공개).
+
 ## 현재 상태
 | 항목 | 상태 |
 |---|---|
