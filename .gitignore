@@ -1,0 +1,6 @@
+.venv/
+data_raw/
+models/
+__pycache__/
+eval/hidden_meta.csv
+eval/label_me.csv
