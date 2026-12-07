@@ -11,7 +11,7 @@
 | KcELECTRA-base 파인튜닝(점수 회귀) | 완료 (`src/train_kcelectra.py`, 2에폭 약 82분) |
 | 임계값 보정 | 잠정값만 있음 (`src/calibrate.py`) |
 | 추론 코드·로컬 API | 완료 (`src/moderator.py`) |
-| 성적 괴롭힘 평가셋(170건) | 후보 추출 완료, 라벨링 대기 (`eval/`) |
+| 성적 괴롭힘 평가셋(170건) | 사용자 라벨 10건 + Claude 추정 160건, 잠정 평가 완료 (`eval/`) |
 | FastText 비교 | 안 함 |
 | 유튜브 API 연동 | 안 함 |
 
@@ -23,7 +23,9 @@
 | komultitext | 0.74 → 0.87 | 79% → 84% |
 | aihub | 0.81 → 0.86 | 66% → 82% |
 
-잠정 임계값: 검토 보류 0.35, 자동 숨김 0.5 (val 자동 숨김 정밀도 91%, 재현율 30%).
+잠정 임계값(`config/thresholds.json`): 검토 보류 0.30, 자동 숨김 0.5 (val 자동 숨김 정밀도 91%, 재현율 30%).
+
+성적 표현 평가셋 167건(사용자 라벨 10 + **Claude 추정 157**, 키워드 추출·예측 구간 층화라 대표성 없음): 검토 이상 재현율 0.35→81%, 0.30→85%, 0.25→88%(정상 오탐 12%·15%·22%). 사용자 10건은 모두 점수 0.29 이상. **정식 수치가 아니다.**
 
 ## 알려진 한계
 - **자동 숨김 정밀도 95%는 달성하지 못했다.** 높은 임계값에서도 약 92%에서 멈춘다. 일부 원인은 `khaters` 라벨 노이즈로 보이나 확정은 아니다.
@@ -45,10 +47,10 @@ pip install "torch==2.11.0+rocm7.13.0" --index-url https://repo.amd.com/rocm/whl
 
 python -I src/baseline_tfidf.py
 python -I src/train_kcelectra.py --epochs 2 --out models/kc_full
-python -I src/calibrate.py         # models/kc_full/thresholds.json 은 직접 만들어야 한다(예시는 아래)
+python -I src/calibrate.py         # 임계값은 config/thresholds.json 을 쓴다
 python -I src/moderator.py demo    # 또는 serve (127.0.0.1 전용)
 ```
-`thresholds.json` 예: `{"review_hold": 0.35, "auto_hide": 0.5}`
+`config/thresholds.json` 예: `{"review_hold": 0.30, "auto_hide": 0.5}`
 
 ## 성적 괴롭힘 평가셋
 `eval/README.md` 참고. 라벨링 후 `python -I src/eval_sexual.py`. 후보 문장은 제3자 데이터에서 뽑은 것이라 저장소에 포함하지 않았다(`src/make_sexual_evalset.py` 로 재생성).

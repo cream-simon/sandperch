@@ -6,7 +6,7 @@
 - 상태: **실험용 v1.** 실서비스에 그대로 쓰지 말 것.
 - 구조: 한국어 댓글용 ELECTRA 인코더 + 회귀 헤드 1개(시그모이드 출력). 입력 최대 96 토큰.
 - 학습: 57.8만 건, 2에폭, bf16, AdamW(lr 3e-5, 배치 64), 약 82분(AMD Radeon 8060S).
-- 출력: 점수 `s` → `s ≥ 0.5` 자동 숨김, `0.35 ≤ s < 0.5` 검토 보류, 그 외 표시 (`thresholds.json`, 잠정값).
+- 출력: 점수 `s` → `s ≥ 0.5` 자동 숨김, `0.30 ≤ s < 0.5` 검토 보류, 그 외 표시 (`config/thresholds.json`, 잠정값. 릴리스 zip 안의 thresholds.json 은 옛 값 0.35 이므로 저장소 것을 우선한다).
 
 ## 베이스 모델과 출처 (MIT 라이선스 의무)
 이 모델은 [`beomi/KcELECTRA-base-v2022`](https://huggingface.co/beomi/KcELECTRA-base-v2022) (Copyright © Junbum Lee, MIT License)를 파인튜닝한 것이다. 원 모델의 저작권 고지와 MIT 라이선스 문구를 유지한다. 가중치는 sandperch 프로젝트가 위 데이터로 추가 학습해 얻었다.

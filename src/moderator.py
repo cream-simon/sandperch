@@ -2,7 +2,7 @@
 
   python -I src/moderator.py demo
   python -I src/moderator.py serve [--port 8000]     # POST /moderate {"comments": ["...", ...]}
-단계: show(표시) / review(검토 보류) / hide(자동 숨김). 임계값은 models/kc_full/thresholds.json 의 잠정값.
+단계: show(표시) / review(검토 보류) / hide(자동 숨김). 임계값은 config/thresholds.json(없으면 모델 폴더의 thresholds.json)의 잠정값.
 """
 import json, sys, argparse
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,7 +15,9 @@ MODEL_DIR = "models/kc_full"
 
 class Moderator:
     def __init__(self, model_dir=MODEL_DIR, review=None, hide=None):
-        th = json.load(open(f"{model_dir}/thresholds.json"))
+        import os
+        cfg = "config/thresholds.json"
+        th = json.load(open(cfg if os.path.exists(cfg) else f"{model_dir}/thresholds.json"))
         self.review = th["review_hold"] if review is None else review
         self.hide = th["auto_hide"] if hide is None else hide
         self.dev = "cuda" if torch.cuda.is_available() else "cpu"
